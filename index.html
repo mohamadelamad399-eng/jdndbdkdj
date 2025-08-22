@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>فرصة نجار - منصتك للتوظيف</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background-color: #f9f6f1;
+      color: #333;
+      line-height: 1.8;
+    }
+
+    /* Alert Bar */
+    .alert {
+      background-color: #6a5acd;
+      color: white;
+      text-align: center;
+      padding: 12px;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    .alert strong {
+      color: #fffacd;
+    }
+
+    /* Header */
+    .header {
+      background-color: #8B4513;
+      color: white;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .logo i {
+      margin-left: 8px;
+    }
+
+    nav a {
+      color: white;
+      margin-right: 20px;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 70px 20px;
+      background: url('https://images.pexels.com/photos/7030148/pexels-photo-7030148.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1') no-repeat center;
+      background-size: cover;
+      color: white;
+      position: relative;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+    }
+
+    .hero > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero h1 {
+      font-size: 34px;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      margin-bottom: 30px;
+    }
+
+    /* Search Box */
+    .search-box {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 25px auto;
+      max-width: 800px;
+    }
+
+    .search-box select,
+    .search-box button {
+      padding: 14px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    .search-box select {
+      background: white;
+      min-width: 180px;
+    }
+
+    .search-box button {
+      background-color: #8B4513;
+      color: white;
+      cursor: pointer;
+      min-width: 130px;
+      font-weight: 600;
+    }
+
+    .search-box button:hover {
+      background-color: #6d3600;
+    }
+
+    /* CTA Buttons */
+    .cta {
+      padding: 50px 20px;
+      text-align: center;
+      background-color: #fff8f0;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      display: inline-block;
+      padding: 16px 32px;
+      margin: 12px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      width: 85%;
+      max-width: 420px;
+      font-weight: 600;
+    }
+
+    .btn-primary {
+      background-color: #8B4513;
+      color: white;
+    }
+
+    .btn-secondary {
+      background-color: #6a5acd;
+      color: white;
+    }
+
+    .btn-primary:hover,
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    /* Jobs Preview */
+    .jobs-preview {
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .jobs-preview h2 {
+      margin-bottom: 40px;
+      color: #8B4513;
+      font-size: 28px;
+      position: relative;
+      display: inline-block;
+    }
+
+    .jobs-preview h2::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 3px;
+      background: #6a5acd;
+      margin: 10px auto 0;
+    }
+
+    .job-card {
+      background: white;
+      padding: 25px;
+      margin: 20px auto;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      max-width: 620px;
+      text-align: right;
+      transition: 0.3s;
+    }
+
+    .job-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .job-card h3 {
+      color: #6a5acd;
+      margin-bottom: 15px;
+      font-size: 22px;
+    }
+
+    .job-card p {
+      margin: 10px 0;
+      color: #555;
+      font-size: 16px;
+    }
+
+    .job-card i {
+      color: #8B4513;
+      margin-left: 8px;
+      width: 20px;
+      text-align: center;
+    }
+
+    /* Modal (Popup) */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.7);
+    }
+
+    .modal-content {
+      background-color: white;
+      margin: 6% auto;
+      padding: 35px;
+      border-radius: 14px;
+      width: 90%;
+      max-width: 520px;
+      text-align: right;
+      animation: slideDown 0.4s;
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-60px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal h3 {
+      color: #8B4513;
+      margin-bottom: 25px;
+      font-size: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    .form-group input[type="text"],
+    .form-group input[type="file"] {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    .modal-btns {
+      margin-top: 25px;
+      text-align: left;
+    }
+
+    .modal-btns button {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .modal-btns .cancel {
+      background: #ccc;
+      color: #333;
+      margin-left: 12px;
+    }
+
+    .modal-btns .submit {
+      background: #8B4513;
+      color: white;
+    }
+
+    /* Success Message */
+    .success-message {
+      display: none;
+      text-align: center;
+      padding: 25px;
+      background: #e8f5e8;
+      border-radius: 10px;
+      color: #2e8b57;
+      margin-top: 25px;
+      font-size: 19px;
+      font-weight: bold;
+      border: 2px solid #a8d9a8;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 35px;
+      background-color: #333;
+      color: white;
+      font-size: 15px;
+    }
+
+    .footer a {
+      color: #6a5acd;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .footer i {
+      margin: 0 5px;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .search-box {
+        flex-direction: column;
+      }
+      .search-box select,
+      .search-box button {
+        width: 100%;
+      }
+      .btn-primary, .btn-secondary {
+        width: 100%;
+      }
+      .hero h1 {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- لافتة الرسوم -->
+  <div class="alert">
+    <i class="fas fa-exclamation-triangle"></i>
+    يُدفع مبلغ <strong>600 ريال لـ الوكيل</strong> فقط عند تأكيد التوظيف. لا رسوم على التقديم أو النشر.
+  </div>
+
+  <!-- الهيدر -->
+  <header class="header">
+    <div class="logo">
+      <i class="fas fa-hammer"></i> <span>فرصة نجار</span>
+    </div>
+    <nav>
+      <a href="#home"><i class="fas fa-home"></i> الرئيسية</a>
+      <a href="#register-carpenter"><i class="fas fa-user"></i> سجّل كنجار</a>
+      <a href="#post-job"><i class="fas fa-briefcase"></i> نشر وظيفة</a>
+      <a href="#jobs"><i class="fas fa-list"></i> الوظائف</a>
+    </nav>
+  </header>
+
+  <!-- الصفحة الرئيسية -->
+  <section id="home" class="hero">
+    <h1>منصتك للعثور على نجار أو فرصة عمل في السعودية</h1>
+    <p>سهولة - أمان - بدون وسطاء</p>
+
+    <!-- نموذج بحث سريع -->
+    <div class="search-box">
+      <select>
+        <option><i class="fas fa-hammer"></i> اختر المهنة</option>
+        <option>نجار عادي</option>
+        <option>نجار أثاث</option>
+        <option>نجار مسلح</option>
+        <option>نجار ديكور</option>
+      </select>
+
+      <select>
+        <option>اختر المدينة</option>
+        <option>الرياض</option>
+        <option>جدة</option>
+        <option>الدمام</option>
+        <option>مكة</option>
+        <option>المدينة</option>
+      </select>
+
+      <select>
+        <option>المستوى</option>
+        <option>متدرب</option>
+        <option>متوسط</option>
+        <option>محترف</option>
+        <option>خبير</option>
+      </select>
+
+      <button onclick="document.getElementById('jobs').scrollIntoView()">
+        <i class="fas fa-search"></i> ابحث
+      </button>
+    </div>
+  </section>
+
+  <!-- أزرار CTA -->
+  <section class="cta">
+    <button class="btn-primary" onclick="document.getElementById('register-carpenter').scrollIntoView()">
+      <i class="fas fa-user-plus"></i> أنا نجار – سجّل سيرتك
+    </button>
+    <button class="btn-secondary" onclick="document.getElementById('post-job').scrollIntoView()">
+      <i class="fas fa-bullhorn"></i> أنا صاحب عمل – نَشِّر وظيفة
+    </button>
+  </section>
+
+  <!-- سجل كنجار -->
+  <section id="register-carpenter" class="jobs-preview">
+    <h2>سجّل كنجار</h2>
+    <div class="job-card">
+      <h3><i class="fas fa-check-circle"></i> سجّل بياناتك مجانًا</h3>
+      <p><i class="fas fa-user"></i> الاسم الكامل</p>
+      <p><i class="fas fa-passport"></i> رقم الجواز والجنسية</p>
+      <p><i class="fas fa-images"></i> صور من أعمالك السابقة</p>
+      <p><i class="fas fa-shield-alt"></i> لا يوجد أي رسوم على التسجيل</p>
+      <p><i class="fas fa-money-bill-wave"></i> <strong>تُدفع 600 ريال للوكيل فقط عند التوظيف.</strong></p>
+      <button class="btn-primary" style="margin-top:15px;" onclick="alert('تم إرسال طلبك! سنواصل معك قريبًا.')">
+        <i class="fas fa-paper-plane"></i> أرسل طلبي الآن
+      </button>
+    </div>
+  </section>
+
+  <!-- نشر وظيفة -->
+  <section id="post-job" class="jobs-preview">
+    <h2>نشر وظيفة</h2>
+    <div class="job-card">
+      <h3><i class="fas fa-briefcase"></i> أعلِن عن وظيفة نجار</h3>
+      <p><i class="fas fa-money-bill"></i> حدد الراتب والمزايا</p>
+      <p><i class="fas fa-map-marker-alt"></i> اختر المدينة والسكن</p>
+      <p><i class="fas fa-users"></i> استقبل طلبات مباشرة</p>
+      <p><i class="fas fa-exchange-alt"></i> <strong>يُدفع 600 ريال للوكيل عند التوظيف.</strong></p>
+      <button class="btn-secondary" style="margin-top:15px;" onclick="alert('تم نشر وظيفتك! سيتم مراجعتها خلال 24 ساعة.')">
+        <i class="fas fa-bullhorn"></i> نشر الوظيفة
+      </button>
+    </div>
+  </section>
+
+  <!-- عرض الوظائف -->
+  <section id="jobs" class="jobs-preview">
+    <h2>الوظائف المتاحة</h2>
+    <div class="job-card">
+      <h3><i class="fas fa-chair"></i> نجار أثاث – جدة</h3>
+      <p><i class="fas fa-money-bill"></i> الراتب: 4500 ريال شهريًا</p>
+      <p><i class="fas fa-home"></i> السكن: متاح | <i class="fas fa-utensils"></i> الإعاشة: لا</p>
+      <p><i class="fas fa-star"></i> الخبرة: 4 سنوات</p>
+      <button class="btn-primary" onclick="openModal()">
+        <i class="fas fa-paper-plane"></i> تقديم الآن
+      </button>
+    </div>
+
+    <div class="job-card">
+      <h3><i class="fas fa-toolbox"></i> نجار مسلح – الرياض</h3>
+      <p><i class="fas fa-money-bill"></i> الراتب: 6000 ريال شهريًا</p>
+      <p><i class="fas fa-home"></i> السكن: لا | <i class="fas fa-utensils"></i> الإعاشة: نعم</p>
+      <p><i class="fas fa-star"></i> الخبرة: 5 سنوات</p>
+      <button class="btn-primary" onclick="openModal()">
+        <i class="fas fa-paper-plane"></i> تقديم الآن
+      </button>
+    </div>
+  </section>
+
+  <!-- نافذة التقديم (Modal) -->
+  <div id="applyModal" class="modal">
+    <div class="modal-content">
+      <h3><i class="fas fa-edit"></i> تقديم الطلب</h3>
+      <form id="applyForm">
+        <div class="form-group">
+          <label><i class="fas fa-user"></i> الاسم الكامل</label>
+          <input type="text" placeholder="أدخل الاسم الكامل" required />
+        </div>
+
+        <div class="form-group">
+          <label><i class="fas fa-map-marker-alt"></i> العنوان في المملكة العربية السعودية</label>
+          <input type="text" placeholder="مثال: جدة، حي الروضة، شارع الملك فهد" required />
+        </div>
+
+        <div class="form-group">
+          <label><i class="fas fa-passport"></i> رفع صورة الجواز</label>
+          <input type="file" accept="image/*,application/pdf" required />
+        </div>
+
+        <div class="form-group">
+          <label><i class="fas fa-id-card"></i> رفع صورة الهوية</label>
+          <input type="file" accept="image/*,application/pdf" required />
+        </div>
+
+        <div class="modal-btns">
+          <button type="button" class="cancel" onclick="closeModal()">
+            <i class="fas fa-times"></i> إلغاء
+          </button>
+          <button type="button" class="submit" onclick="submitForm()">
+            <i class="fas fa-paper-plane"></i> إرسال الطلب
+          </button>
+        </div>
+      </form>
+
+      <!-- رسالة النجاح -->
+      <div id="successMessage" class="success-message">
+        <i class="fas fa-check-circle"></i><br>
+        تم التقديم بنجاح!<br>
+        <strong>الرجاء التوجه إلى الوكيل لإكمال الإجراءات.</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- الفوتر -->
+  <footer class="footer">
+    <p><i class="fas fa-copyright"></i> 2025 فرصة نجار. جميع الحقوق محفوظة.</p>
+    <p><i class="fas fa-phone"></i> الدعم: <a href="tel:+966500000000"><i class="fab fa-whatsapp"></i> +966 50 000 0000</a></p>
+    <p><strong><i class="fas fa-exclamation-triangle"></i> يُدفع 600 ريال للوكيل فقط عند التوظيف.</strong></p>
+  </footer>
+
+  <script>
+    // نافذة التقديم
+    const modal = document.getElementById("applyModal");
+    const successMsg = document.getElementById("successMessage");
+
+    function openModal() {
+      modal.style.display = "block";
+      successMsg.style.display = "none";
+      document.getElementById("applyForm").style.display = "block";
+      const modalBtns = document.querySelector(".modal-btns");
+      modalBtns.innerHTML = `
+        <button type="button" class="cancel" onclick="closeModal()"><i class="fas fa-times"></i> إلغاء</button>
+        <button type="button" class="submit" onclick="submitForm()"><i class="fas fa-paper-plane"></i> إرسال الطلب</button>
+      `;
+    }
+
+    function closeModal() {
+      modal.style.display = "none";
+    }
+
+    // رابط Google Sheets (ستُحدّث لاحقًا)
+    const sheetURL = "https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec";
+
+    function submitForm() {
+      const formData = new FormData();
+      formData.append("اسم", document.querySelectorAll("input")[0].value);
+      formData.append("العنوان", document.querySelectorAll("input")[1].value);
+      formData.append("الجواز", document.querySelectorAll("input[type=file]")[0].files[0]);
+      formData.append("الهوية", document.querySelectorAll("input[type=file]")[1].files[0]);
+
+      // ❌ تعطيل الإرسال المؤقت (لأنك لم تُنشئ الـ Script بعد)
+      // سنعرض الرسالة فقط
+      document.getElementById("applyForm").style.display = "none";
+      successMsg.style.display = "block";
+      
+      const modalBtns = document.querySelector(".modal-btns");
+      modalBtns.innerHTML = `<button class="submit" onclick="closeModal()"><i class="fas fa-check"></i> إغلاق</button>`;
+    }
+
+    // إغلاق بالنقر خارج النافذة
+    window.onclick = function(event) {
+      if (event.target == modal) closeModal();
+    }
+  </script>
+
+</body>
+</html>
